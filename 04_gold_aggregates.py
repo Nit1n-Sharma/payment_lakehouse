@@ -108,6 +108,11 @@ print("amount match?         :", silver_amt == gold_amt)
 
 # COMMAND ----------
 
+assert silver_rows == gold_rows, "Gold rows do not match Silver"
+assert silver_amt == gold_amt, "Gold amount does not match Silver"
+
+# COMMAND ----------
+
 # CHECK 2: look at the Gold tables
 display(spark.sql(f"SELECT * FROM {P}.gold_daily_summary ORDER BY event_date"))
 display(spark.sql(f"SELECT * FROM {P}.gold_bank_performance ORDER BY failure_rate DESC"))

@@ -132,6 +132,11 @@ print("reconciles?            :", n_bronze == n_bad + n_good, "and", n_silver ==
 
 # COMMAND ----------
 
+assert n_bronze == n_bad + n_good, "Silver reconciliation failed: bronze != rejected + good"
+assert n_silver == n_good - n_dupes_removed, "Silver reconciliation failed: silver count mismatch"
+
+# COMMAND ----------
+
 # CHECK 2: why were rows rejected?
 display(spark.sql(f"""
     SELECT reject_reason, COUNT(*) AS rows
