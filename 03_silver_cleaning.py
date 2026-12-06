@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # Phase 3: Silver layer (clean + validate + dedupe)
 # MAGIC Bronze = raw copy. Silver = trusted data.

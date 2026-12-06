@@ -70,7 +70,12 @@ def dirty(txn):
     return txn
 
 
-def write_batch(n_rows=2000, minutes_back=60):
+
+
+
+# COMMAND ----------
+
+def write_batch(n_rows=2000, minutes_back=60*24*30):
     now = datetime.now()
     rows = []
     for _ in range(n_rows):
@@ -84,12 +89,11 @@ def write_batch(n_rows=2000, minutes_back=60):
     dbutils.fs.put(fname, "\n".join(json.dumps(r) for r in rows), overwrite=True)
     return fname, len(rows)
 
-
 # COMMAND ----------
 
-# Generate 5 batch files to start. Re-run this cell any time to "stream" in more data.
-for _ in range(5):
-    path, n = write_batch(n_rows=2000)
+# Generate 15 batch files to start. Re-run this cell any time to "stream" in more data.
+for _ in range(15):
+    path, n = write_batch(n_rows=2000,minutes_back=60*24*30)
     print(f"wrote {n} rows -> {path}")
 
 # COMMAND ----------
